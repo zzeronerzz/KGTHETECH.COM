@@ -272,6 +272,9 @@
 .ckt-in { display:block; width:100%; padding:0.9rem 1rem; background:#111; border:1px solid #262626; border-radius:8px; color:#fff; font-size:0.9rem; font-family:Arial,sans-serif; margin-bottom:0.7rem; outline:none; box-sizing:border-box; transition:border-color .15s; }
 .ckt-in:focus { border-color:var(--yellow); }
 .ckt-in.bad { border-color:#e55; }
+.ckt-row { display:flex; gap:0.7rem; }
+.ckt-row > * { flex:1; min-width:0; }
+select.ckt-in { -webkit-appearance:none; appearance:none; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%23888'/></svg>"); background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.2rem; cursor:pointer; }
 .ckt-pay { display:flex; align-items:center; gap:0.8rem; width:100%; text-align:left; padding:0.95rem 1.1rem; background:#111; border:1px solid #262626; border-radius:8px; color:#fff; cursor:pointer; font-family:inherit; margin-bottom:0.6rem; transition:border-color .15s; }
 .ckt-pay:hover { border-color:#444; }
 .ckt-pay.sel { border-color:var(--yellow); background:rgba(255,230,0,0.04); }
@@ -1498,10 +1501,10 @@ function changeQty(name, delta) {
 }
 
   /* ── CHECKOUT STATE ── */
-  var _co = { name:'', amount:0, label:'', isSub:false, step:1, method:'', cName:'', cEmail:'', cPhone:'', cAddr:'', cCity:'', cIsSub:false };
+  var _co = { name:'', amount:0, label:'', isSub:false, step:1, method:'', cFirst:'', cLast:'', cName:'', cEmail:'', cPhone:'', cAddr:'', cZip:'', cCity:'', cState:'', cIsSub:false };
 
   function showPayment(name, amount, label) {
-    _co = { name:name, amount:parseFloat(amount), label:label||'', isSub:(label||'').indexOf('/mo')!==-1, step:1, method:'', cName:'', cEmail:'', cPhone:'', cAddr:'', cCity:'' };
+    _co = { name:name, amount:parseFloat(amount), label:label||'', isSub:(label||'').indexOf('/mo')!==-1, step:1, method:'', cFirst:'', cLast:'', cName:'', cEmail:'', cPhone:'', cAddr:'', cZip:'', cCity:'', cState:'' };
     _renderCo();
     showPage('checkout');
   }
@@ -1512,6 +1515,26 @@ function changeQty(name, delta) {
   function closeCheckout() { showPage('cart'); }
 
   function _esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+  var _US_STATES = [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming'],['PR','Puerto Rico']];
+  function _stateOptions(sel){
+    var o = '<option value="">State *</option>';
+    for (var i=0;i<_US_STATES.length;i++){ var s=_US_STATES[i]; o += '<option value="'+s[0]+'"'+(sel===s[0]?' selected':'')+'>'+s[0]+' — '+s[1]+'</option>'; }
+    return o;
+  }
+  function _zipLookup(v){
+    var zip = String(v||'').replace(/[^0-9]/g,'').slice(0,5);
+    if (zip.length !== 5) return;
+    fetch('https://api.zippopotam.us/us/'+zip).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      if (!d || !d.places || !d.places.length) return;
+      var p = d.places[0];
+      var cityEl = document.getElementById('co-city');
+      var stateEl = document.getElementById('co-state');
+      // only fill fields the buyer has NOT manually edited (never clobber their typing)
+      if (cityEl && cityEl.dataset.touched !== '1') { cityEl.value = p['place name'] || ''; cityEl.classList.remove('bad'); }
+      if (stateEl && stateEl.dataset.touched !== '1') { stateEl.value = p['state abbreviation'] || ''; stateEl.classList.remove('bad'); }
+    }).catch(function(){});
+  }
 
   function _payOpt(id,name,tag,sel){
     return '<button type="button" class="ckt-pay'+(sel===id?' sel':'')+'" onclick="_coMethod(\''+id+'\')">'+
@@ -1529,12 +1552,19 @@ function changeQty(name, delta) {
         '<div class="ckt-left">' +
           '<div class="ckt-card" style="margin-bottom:1.25rem;">' +
             '<p class="ckt-sec-t">' + (ship ? 'Contact &amp; Shipping' : 'Contact Details') + '</p>' +
-            '<input id="co-name" class="ckt-in" type="text" autocomplete="name" placeholder="Full name *" value="'+_esc(c.cName)+'">' +
+            '<div class="ckt-row">' +
+              '<input id="co-first" class="ckt-in" type="text" autocomplete="given-name" placeholder="First name *" value="'+_esc(c.cFirst)+'">' +
+              '<input id="co-last" class="ckt-in" type="text" autocomplete="family-name" placeholder="Last name *" value="'+_esc(c.cLast)+'">' +
+            '</div>' +
             '<input id="co-email" class="ckt-in" type="email" autocomplete="email" placeholder="Email address *" value="'+_esc(c.cEmail)+'">' +
             '<input id="co-phone" class="ckt-in" type="tel" autocomplete="tel" placeholder="Phone (optional)" value="'+_esc(c.cPhone)+'">' +
             (ship
               ? '<input id="co-addr" class="ckt-in" type="text" autocomplete="street-address" placeholder="Street address *" value="'+_esc(c.cAddr)+'">' +
-                '<input id="co-city" class="ckt-in" type="text" placeholder="City, State, ZIP *" value="'+_esc(c.cCity)+'">'
+                '<input id="co-zip" class="ckt-in" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="ZIP code * (auto-fills city &amp; state)" value="'+_esc(c.cZip)+'" oninput="_zipLookup(this.value)">' +
+                '<div class="ckt-row">' +
+                  '<input id="co-city" class="ckt-in" type="text" autocomplete="address-level2" placeholder="City *" value="'+_esc(c.cCity)+'" oninput="this.dataset.touched=1">' +
+                  '<select id="co-state" class="ckt-in" autocomplete="address-level1" onchange="this.dataset.touched=1">'+_stateOptions(c.cState)+'</select>' +
+                '</div>'
               : '') +
           '</div>' +
           '<div class="ckt-card">' +
@@ -1613,20 +1643,25 @@ function changeQty(name, delta) {
 
   function _cktValidate(doFocus){
     var c = _co;
-    var n=document.getElementById('co-name'), e=document.getElementById('co-email');
-    var a=document.getElementById('co-addr'), ci=document.getElementById('co-city');
+    var fn=document.getElementById('co-first'), ln=document.getElementById('co-last'), e=document.getElementById('co-email');
+    var a=document.getElementById('co-addr'), z=document.getElementById('co-zip'), ci=document.getElementById('co-city'), st=document.getElementById('co-state');
     var ok = true;
     function mark(el,bad){ if(el){ if(bad) el.classList.add('bad'); else el.classList.remove('bad'); } }
-    var nb = !(n && n.value.trim()); mark(n,nb); if(nb) ok=false;
+    var fnb = !(fn && fn.value.trim()); mark(fn,fnb); if(fnb) ok=false;
+    var lnb = !(ln && ln.value.trim()); mark(ln,lnb); if(lnb) ok=false;
     var eb = !(e && e.value.trim() && e.value.indexOf('@')>0); mark(e,eb); if(eb) ok=false;
     if (!c.isSub){
       var ab = !(a && a.value.trim()); mark(a,ab); if(ab) ok=false;
+      var zb = !(z && z.value.replace(/[^0-9]/g,'').length >= 5); mark(z,zb); if(zb) ok=false;
       var cb2 = !(ci && ci.value.trim()); mark(ci,cb2); if(cb2) ok=false;
+      var sb = !(st && st.value); mark(st,sb); if(sb) ok=false;
     }
     if (ok){
-      c.cName = n.value.trim(); c.cEmail = e.value.trim();
+      c.cFirst = fn.value.trim(); c.cLast = ln.value.trim(); c.cName = (c.cFirst + ' ' + c.cLast).trim();
+      c.cEmail = e.value.trim();
       var ph = document.getElementById('co-phone'); c.cPhone = ph ? ph.value.trim() : '';
-      c.cAddr = a ? a.value.trim() : ''; c.cCity = ci ? ci.value.trim() : '';
+      c.cAddr = a ? a.value.trim() : ''; c.cZip = z ? z.value.trim() : '';
+      c.cCity = ci ? ci.value.trim() : ''; c.cState = st ? st.value : '';
     } else if (doFocus){
       var first = document.querySelector('.ckt-in.bad'); if(first) first.focus();
     }
@@ -1645,7 +1680,8 @@ function changeQty(name, delta) {
     localStorage.setItem('kgtt_seq', _seq);
     var orderNum = 'KGTT-' + ('000000' + _seq).slice(-6);
     function col(label, value){ var pad = label + ':'; while (pad.length < 16) pad += ' '; return pad + value; }
-    var shipLine = c.cAddr ? (c.cAddr + (c.cCity ? ', ' + c.cCity : '')) : null;
+    var _loc = [c.cCity, c.cState, c.cZip].filter(function(x){ return x && String(x).trim(); }).join(' ');
+    var shipLine = c.cAddr ? (c.cAddr + (_loc ? ', ' + _loc : '')) : null;
     var invoice = [
       '                    KGTHETECH LLC',
       '               PAID  -  Order Confirmation',
