@@ -258,6 +258,32 @@
 .co-btn-pay { display:block; width:100%; padding:1rem; background:var(--yellow); color:var(--black); font-weight:900; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.12em; border:none; cursor:pointer; font-family:inherit; text-decoration:none; text-align:center; margin-bottom:0.65rem; box-sizing:border-box; }
 .co-btn-done { display:block; width:100%; padding:1rem; background:transparent; color:#888; font-weight:700; font-size:0.82rem; border:1px solid #333; cursor:pointer; font-family:inherit; text-align:center; box-sizing:border-box; }
 .co-change { background:none; border:none; color:#444; font-size:0.75rem; cursor:pointer; margin-top:0.75rem; width:100%; text-align:left; font-family:Arial,sans-serif; padding:0; }
+/* ── PROFESSIONAL CHECKOUT ── */
+.ckt { display:grid; grid-template-columns:1fr 320px; gap:1.75rem; align-items:start; }
+@media (max-width:760px){ .ckt { grid-template-columns:1fr; } }
+.ckt-card { background:#0c0c0c; border:1px solid #1e1e1e; border-radius:12px; padding:1.5rem 1.6rem; }
+.ckt-sec-t { font-size:0.66rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--yellow); font-weight:900; margin:0 0 1.1rem; font-family:Arial,sans-serif; }
+.ckt-sum { position:sticky; top:1.5rem; }
+.ckt-sum-row { display:flex; justify-content:space-between; gap:1rem; font-family:Arial,sans-serif; font-size:0.85rem; color:#9a9a9a; padding:0.45rem 0; }
+.ckt-sum-row span:last-child { color:#eee; font-weight:700; text-align:right; }
+.ckt-sum-total { display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid #222; margin-top:0.55rem; padding-top:1rem; }
+.ckt-sum-total .l { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:#888; }
+.ckt-sum-total .v { font-size:1.85rem; font-weight:900; color:var(--yellow); }
+.ckt-in { display:block; width:100%; padding:0.9rem 1rem; background:#111; border:1px solid #262626; border-radius:8px; color:#fff; font-size:0.9rem; font-family:Arial,sans-serif; margin-bottom:0.7rem; outline:none; box-sizing:border-box; transition:border-color .15s; }
+.ckt-in:focus { border-color:var(--yellow); }
+.ckt-in.bad { border-color:#e55; }
+.ckt-pay { display:flex; align-items:center; gap:0.8rem; width:100%; text-align:left; padding:0.95rem 1.1rem; background:#111; border:1px solid #262626; border-radius:8px; color:#fff; cursor:pointer; font-family:inherit; margin-bottom:0.6rem; transition:border-color .15s; }
+.ckt-pay:hover { border-color:#444; }
+.ckt-pay.sel { border-color:var(--yellow); background:rgba(255,230,0,0.04); }
+.ckt-pay .dot { width:16px; height:16px; border-radius:50%; border:2px solid #444; flex-shrink:0; box-sizing:border-box; }
+.ckt-pay.sel .dot { border-color:var(--yellow); background:var(--yellow); box-shadow:inset 0 0 0 3px #0c0c0c; }
+.ckt-pay .nm { font-weight:700; font-size:0.9rem; flex:1; }
+.ckt-pay .tag { font-size:0.56rem; letter-spacing:0.1em; text-transform:uppercase; color:#777; border:1px solid #333; padding:0.15rem 0.45rem; border-radius:4px; white-space:nowrap; }
+.ckt-secure { display:flex; align-items:center; gap:0.5rem; justify-content:center; font-family:Arial,sans-serif; font-size:0.72rem; color:#555; margin-top:1rem; }
+.ckt-soon { background:#111; border:1px solid rgba(255,230,0,0.14); border-radius:8px; padding:1.1rem 1.2rem; font-family:Arial,sans-serif; font-size:0.84rem; color:#9a9a9a; line-height:1.7; margin-top:0.5rem; }
+#paypal-btns { margin-top:0.8rem; min-height:46px; }
+.ckt-pending { font-family:Arial,sans-serif; font-size:0.82rem; color:#999; background:#111; border:1px dashed #333; border-radius:8px; padding:1.1rem; margin-top:0.6rem; line-height:1.7; }
+
 
 /* ── MOBILE ── */
 @media (min-width: 769px) {
@@ -1485,129 +1511,149 @@ function changeQty(name, delta) {
   }
   function closeCheckout() { showPage('cart'); }
 
+  function _esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+  function _payOpt(id,name,tag,sel){
+    return '<button type="button" class="ckt-pay'+(sel===id?' sel':'')+'" onclick="_coMethod(\''+id+'\')">'+
+      '<span class="dot"></span><span class="nm">'+name+'</span>'+
+      (tag?'<span class="tag">'+tag+'</span>':'')+'</button>';
+  }
+
   function _renderCo() {
     var c = _co, inner = document.getElementById('checkout-inner');
-    var amt = '$' + (c.amount % 1 === 0 ? parseInt(c.amount) : c.amount.toFixed(2)) + (c.isSub ? '/mo' : '');
-
-    if (c.step === 1) {
-      inner.innerHTML =
-        '<p class="co-step">STEP 1 OF 3 &nbsp;&mdash;&nbsp; ORDER SUMMARY</p>' +
-        '<span class="co-label">' + (c.label||'KGTHETECH') + '</span>' +
-        '<h2 class="co-title">' + c.name + '</h2>' +
-        '<p class="co-price">' + amt + '</p>' +
-        (c.isSub
-          ? '<p class="co-note">Digital access &mdash; delivered to your email after payment confirmation. Non-refundable.</p>'
-          : '<p class="co-note">Handbuilt and shipped from the lab. Allow 3&ndash;6 weeks. Buyer pays shipping. All sales final.</p>') +
-        '<div class="co-btns"><button class="co-btn-back" onclick="closeCheckout()">Cancel</button><button class="co-btn-go" onclick="_coNext()">Continue &rarr;</button></div>';
-
-    } else if (c.step === 2) {
-      inner.innerHTML =
-        '<p class="co-step">STEP 2 OF 3 &nbsp;&mdash;&nbsp; YOUR INFO</p>' +
-        '<p class="co-note" style="margin-bottom:1.25rem;">Enter your info so we can confirm and process your order.</p>' +
-        '<input id="co-name" class="co-input" type="text" placeholder="Full Name *" value="' + c.cName + '">' +
-        '<input id="co-email" class="co-input" type="email" placeholder="Email Address *" value="' + c.cEmail + '">' +
-        '<input id="co-phone" class="co-input" type="tel" placeholder="Phone Number" value="' + c.cPhone + '">' +
-        (!c.isSub
-          ? '<input id="co-addr" class="co-input" type="text" placeholder="Street Address *" value="' + c.cAddr + '">' +
-            '<input id="co-city" class="co-input" type="text" placeholder="City, State, ZIP *" value="' + c.cCity + '">'
-          : '') +
-        '<div class="co-btns"><button class="co-btn-back" onclick="_coBack()">&larr; Back</button><button class="co-btn-go" onclick="_coNext()">Continue &rarr;</button></div>';
-
-    } else if (c.step === 3) {
-      inner.innerHTML =
-        '<p class="co-step">STEP 3 OF 3 &nbsp;&mdash;&nbsp; SELECT PAYMENT</p>' +
-        '<p class="co-note" style="margin-bottom:1.25rem;">Choose how you want to pay. Payment details come next.</p>' +
-        '<button class="co-opt" onclick="_coMethod(\'paypal\')"><span class="co-badge">PP</span><span class="co-opt-name">PayPal / Card</span></button>' +
-        '<button class="co-opt" onclick="_coMethod(\'stripe\')"><span class="co-badge">&#36;</span><span class="co-opt-name">Credit / Debit Card <span style="opacity:0.5; font-weight:400;">(Stripe)</span></span></button>' +
-        '<button class="co-opt" onclick="_coMethod(\'btc\')"><span class="co-badge">&#8383;</span><span class="co-opt-name">Bitcoin <span style="opacity:0.5; font-weight:400;">(BTC)</span></span></button>' +
-        '<div class="co-btns" style="margin-top:1rem;"><button class="co-btn-back" onclick="_coBack()">&larr; Back</button></div>';
-
-    } else if (c.step === 4) {
-      var amt2 = '$' + (c.amount % 1 === 0 ? parseInt(c.amount) : c.amount.toFixed(2));
-      var ppUrl = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=kgthetech%40gmail.com&item_name=' + encodeURIComponent(c.name) + '&amount=' + c.amount.toFixed(2) + '&currency_code=USD&no_shipping=0&return=https://kgthetech.com/%23store&cancel_return=https://kgthetech.com/%23store';
-      window._co_pp_url = ppUrl;
-      var body = '';
-      if (c.method === 'paypal') {
-        body =
-          '<p class="co-step">PAY WITH PAYPAL</p>' +
-          '<p class="co-price">' + amt2 + '</p>' +
-          '<p class="co-note">Click below to open PayPal in a new tab. Complete your payment there, then come back and confirm.</p>' +
-          '<button class="co-btn-pay" id="co-pp-open" onclick="_coOpenPayPal()">Go to PayPal &rarr;</button>' +
-          '<button class="co-btn-go" id="co-pp-done" onclick="_coConfirm(\'PayPal\')" style="display:none; margin-top:0.75rem; background:var(--yellow); color:#000; border:none; border-radius:6px; width:100%; padding:0.85rem; font-weight:900; cursor:pointer; font-size:0.88rem; letter-spacing:0.04em;">I\'ve Completed My Payment &#10003;</button>' +
-          '<button class="co-change" onclick="_coBack()">&larr; Change payment method</button>';
-      } else if (c.method === 'stripe') {
-        body =
-          '<p class="co-step">PAY WITH CARD &mdash; STRIPE</p>' +
-          '<p class="co-price">' + amt2 + '</p>' +
-          '<div class="co-instr"><p style="margin:0; font-size:0.85rem; color:#aaa; line-height:1.7;">Direct card checkout is being activated. For right now, choose <strong>PayPal</strong> &mdash; it accepts every major credit &amp; debit card, no PayPal account needed.</p></div>' +
-          '<button class="co-btn-pay" style="margin-top:1.25rem;" onclick="_coMethod(\'paypal\')">Pay by Card via PayPal &rarr;</button>' +
-          '<button class="co-change" onclick="_coBack()">&larr; Change payment method</button>';
-      } else if (c.method === 'btc') {
-        body =
-          '<p class="co-step">PAY WITH BITCOIN</p>' +
-          '<p class="co-price">' + amt2 + '</p>' +
-          '<div class="co-instr"><p style="margin:0 0 0.35rem; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:#555;">BTC Wallet &mdash; Coming Soon</p><span class="co-contact-big" style="font-size:1rem;">Bitcoin checkout is being set up.</span><p style="margin:0.6rem 0 0; font-size:0.78rem; color:#777; line-height:1.6;">Crypto payments are almost ready. For now, use PayPal or Card above.</p></div>' +
-          '<button class="co-change" onclick="_coBack()">&larr; Change payment method</button>';
-      }
-      inner.innerHTML = body;
-    }
+    c.method = c.method || 'paypal';
+    var amtStr = '$' + (c.amount % 1 === 0 ? parseInt(c.amount) : c.amount.toFixed(2)) + (c.isSub ? '/mo' : '');
+    var ship = !c.isSub;
+    inner.innerHTML =
+      '<div class="ckt">' +
+        '<div class="ckt-left">' +
+          '<div class="ckt-card" style="margin-bottom:1.25rem;">' +
+            '<p class="ckt-sec-t">' + (ship ? 'Contact &amp; Shipping' : 'Contact Details') + '</p>' +
+            '<input id="co-name" class="ckt-in" type="text" autocomplete="name" placeholder="Full name *" value="'+_esc(c.cName)+'">' +
+            '<input id="co-email" class="ckt-in" type="email" autocomplete="email" placeholder="Email address *" value="'+_esc(c.cEmail)+'">' +
+            '<input id="co-phone" class="ckt-in" type="tel" autocomplete="tel" placeholder="Phone (optional)" value="'+_esc(c.cPhone)+'">' +
+            (ship
+              ? '<input id="co-addr" class="ckt-in" type="text" autocomplete="street-address" placeholder="Street address *" value="'+_esc(c.cAddr)+'">' +
+                '<input id="co-city" class="ckt-in" type="text" placeholder="City, State, ZIP *" value="'+_esc(c.cCity)+'">'
+              : '') +
+          '</div>' +
+          '<div class="ckt-card">' +
+            '<p class="ckt-sec-t">Payment Method</p>' +
+            _payOpt('paypal','PayPal / Debit / Credit Card','', c.method) +
+            _payOpt('stripe','Card (Stripe)','Soon', c.method) +
+            _payOpt('btc','Bitcoin (BTC)','Soon', c.method) +
+            '<div id="co-pay-area"></div>' +
+            '<div class="ckt-secure">&#128274; Secure checkout &middot; your details go only to KGTHETECH</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ckt-card ckt-sum">' +
+          '<p class="ckt-sec-t">Order Summary</p>' +
+          '<div class="ckt-sum-row"><span>'+_esc(c.name)+'</span><span>'+amtStr+'</span></div>' +
+          '<div class="ckt-sum-row"><span>Type</span><span>'+_esc(c.label||'Product')+'</span></div>' +
+          (ship ? '<div class="ckt-sum-row"><span>Shipping</span><span>Billed after</span></div>' : '') +
+          '<div class="ckt-sum-total"><span class="l">Total</span><span class="v">'+amtStr+'</span></div>' +
+          '<p style="font-family:Arial,sans-serif; font-size:0.72rem; color:#555; line-height:1.65; margin:1rem 0 0;">'+
+            (c.isSub ? 'Digital access delivered to your email right after payment.' : 'Handbuilt &amp; shipped from the lab. Allow 3&ndash;6 weeks. All sales final.')+
+          '</p>' +
+          '<button class="co-change" style="color:#555; margin-top:1.1rem;" onclick="closeCheckout()">&larr; Back to cart</button>' +
+        '</div>' +
+      '</div>';
+    _coRenderPay();
   }
 
-  function _coNext() {
-    var c = _co;
-    if (c.step === 2) {
-      var n = document.getElementById('co-name'), e = document.getElementById('co-email');
-      var a = document.getElementById('co-addr'), ci = document.getElementById('co-city');
-      if (!n || !n.value.trim()) { if(n)n.focus(); return; }
-      if (!e || !e.value.trim() || e.value.indexOf('@')===-1) { if(e)e.focus(); return; }
-      if (!c.isSub && a && !a.value.trim()) { a.focus(); return; }
-      if (!c.isSub && ci && !ci.value.trim()) { ci.focus(); return; }
-      c.cName = n ? n.value.trim() : '';
-      c.cEmail = e ? e.value.trim() : '';
-      c.cPhone = document.getElementById('co-phone') ? document.getElementById('co-phone').value.trim() : '';
-      c.cAddr = a ? a.value.trim() : '';
-      c.cCity = ci ? ci.value.trim() : '';
-      // subscriber status auto-detected from login (c.isSub = subscription product)
-    }
-    c.step++;
-    _renderCo();
-  }
-  function _coBack() {
-    if (_co.step === 4) _co.step = 3;
-    else if (_co.step > 1) _co.step--;
-    _renderCo();
-  }
-  function _coMethod(m) { _co.method = m; _co.step = 4; _renderCo(); }
+  function _coMethod(m){ _co.method = m; _renderCo(); }
 
+  var PP_CLIENT_ID = 'PLACEHOLDER_PAYPAL_CLIENT_ID'; /* KG-PAYPAL-CLIENTID */
   var _W3F_KEY = '7c94a151-5d03-420a-94f6-1e9098883494';
+  var _ppLoaded = false;
 
-  function _coConfirm(method) {
+  function _loadPayPal(cb){
+    if (_ppLoaded && window.paypal){ cb(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PP_CLIENT_ID)+'&currency=USD&intent=capture&components=buttons';
+    s.onload = function(){ _ppLoaded = true; cb(); };
+    s.onerror = function(){ cb(); };
+    document.head.appendChild(s);
+  }
+
+  function _coRenderPay(){
+    var area = document.getElementById('co-pay-area'); if(!area) return;
+    var c = _co;
+    if (c.method === 'paypal'){
+      if (!PP_CLIENT_ID || PP_CLIENT_ID.indexOf('PLACEHOLDER') === 0){
+        area.innerHTML = '<div class="ckt-pending">Card &amp; PayPal checkout is being activated for this store &mdash; it goes live shortly. Check back soon, or reach us at kg@kgthetech.com to order now.</div>';
+        return;
+      }
+      area.innerHTML = '<div id="paypal-btns"></div>';
+      _loadPayPal(function(){
+        if (!window.paypal){ area.innerHTML = '<div class="ckt-pending">Payment is temporarily unavailable. Please try again shortly.</div>'; return; }
+        try {
+          paypal.Buttons({
+            style:{ layout:'vertical', color:'gold', shape:'rect', label:'paypal', height:46 },
+            onClick:function(data, actions){
+              if (!_cktValidate(true)) { return actions.reject(); }
+              return actions.resolve();
+            },
+            createOrder:function(data, actions){
+              return actions.order.create({ purchase_units:[{ description:String(_co.name||'KGTHETECH Order').slice(0,120), amount:{ value:_co.amount.toFixed(2) } }] });
+            },
+            onApprove:function(data, actions){
+              return actions.order.capture().then(function(details){ _coConfirmReal(details); });
+            },
+            onError:function(err){ var a=document.getElementById('co-pay-area'); if(a){ a.insertAdjacentHTML('beforeend','<div class="ckt-pending">Something interrupted the payment. No charge was made &mdash; please try again.</div>'); } }
+          }).render('#paypal-btns');
+        } catch(e){ area.innerHTML = '<div class="ckt-pending">Payment could not load. Please refresh and try again.</div>'; }
+      });
+    } else if (c.method === 'stripe'){
+      area.innerHTML = '<div class="ckt-soon"><strong style="color:#ccc;">Card (Stripe)</strong><br>Direct Stripe card checkout is coming soon. For now the <strong>PayPal / Card</strong> option above takes every major debit &amp; credit card &mdash; no PayPal account needed.</div>';
+    } else if (c.method === 'btc'){
+      area.innerHTML = '<div class="ckt-soon"><strong style="color:#ccc;">Bitcoin (BTC)</strong><br>Crypto checkout is being set up and will be available soon. Use PayPal / Card above for now.</div>';
+    }
+  }
+
+  function _cktValidate(doFocus){
+    var c = _co;
+    var n=document.getElementById('co-name'), e=document.getElementById('co-email');
+    var a=document.getElementById('co-addr'), ci=document.getElementById('co-city');
+    var ok = true;
+    function mark(el,bad){ if(el){ if(bad) el.classList.add('bad'); else el.classList.remove('bad'); } }
+    var nb = !(n && n.value.trim()); mark(n,nb); if(nb) ok=false;
+    var eb = !(e && e.value.trim() && e.value.indexOf('@')>0); mark(e,eb); if(eb) ok=false;
+    if (!c.isSub){
+      var ab = !(a && a.value.trim()); mark(a,ab); if(ab) ok=false;
+      var cb2 = !(ci && ci.value.trim()); mark(ci,cb2); if(cb2) ok=false;
+    }
+    if (ok){
+      c.cName = n.value.trim(); c.cEmail = e.value.trim();
+      var ph = document.getElementById('co-phone'); c.cPhone = ph ? ph.value.trim() : '';
+      c.cAddr = a ? a.value.trim() : ''; c.cCity = ci ? ci.value.trim() : '';
+    } else if (doFocus){
+      var first = document.querySelector('.ckt-in.bad'); if(first) first.focus();
+    }
+    return ok;
+  }
+
+  function _coConfirmReal(details){
+    _cktValidate(false);
     var c = _co;
     var amt2 = '$' + (c.amount % 1 === 0 ? parseInt(c.amount) : c.amount.toFixed(2)) + (c.isSub ? '/mo' : '');
+    var txn = (details && details.id) ? details.id : '';
+    var payer = (details && details.payer && details.payer.email_address) ? details.payer.email_address : c.cEmail;
     var now = new Date();
     var dateStr = now.toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
     var _seq = parseInt(localStorage.getItem('kgtt_seq') || '0') + 1;
     localStorage.setItem('kgtt_seq', _seq);
     var orderNum = 'KGTT-' + ('000000' + _seq).slice(-6);
-
-    var payDetail = {
-      'PayPal':   'PayPal  (kgthetech@gmail.com)'
-    };
-
-    function col(label, value) {
-      var pad = label + ':';
-      while (pad.length < 16) pad += ' ';
-      return pad + value;
-    }
+    function col(label, value){ var pad = label + ':'; while (pad.length < 16) pad += ' '; return pad + value; }
     var shipLine = c.cAddr ? (c.cAddr + (c.cCity ? ', ' + c.cCity : '')) : null;
-
     var invoice = [
       '                    KGTHETECH LLC',
-      '                  Order Confirmation',
+      '               PAID  -  Order Confirmation',
       '',
       col('Order Number', orderNum),
       col('Date', dateStr),
-      col('Status', 'RECEIVED — PENDING FULFILLMENT'),
+      col('Status', 'PAID — PENDING FULFILLMENT'),
+      col('PayPal Txn', txn),
       '',
       '--------------------------------------------',
       'ITEM',
@@ -1615,7 +1661,7 @@ function changeQty(name, delta) {
       col('Product', c.name),
       col('Type', c.label || 'KGTHETECH Product'),
       col('Amount', amt2),
-      col('Payment', payDetail[method] || method),
+      col('Payment', 'PayPal (PAID)  ' + payer),
       (c.isSub ? col('Access', 'Digital — delivered to email') : null),
       '',
       '--------------------------------------------',
@@ -1627,24 +1673,22 @@ function changeQty(name, delta) {
       (shipLine ? col('Ship To', shipLine) : null),
       '',
       '--------------------------------------------',
-      'Order logged. KG will confirm payment receipt',
-      'and reach out within 1-2 business days.',
+      'PAYMENT RECEIVED via PayPal. Fulfill within',
+      '1-2 business days.',
       '',
-      'Reply to this email with any questions.',
       'kgthetech.com  |  kg@kgthetech.com',
       '',
       '© 2026 KGTHETECH LLC  ·  All sales final.',
       '--------------------------------------------'
-    ].filter(function(l) { return l !== null; }).join('\n');
+    ].filter(function(l){ return l !== null; }).join('\n');
 
-    // KG gets invoice, customer is CC'd on the same email
     fetch('https://formsubmit.co/ajax/kg@kgthetech.com', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
         name: c.cName,
         email: c.cEmail,
-        _subject: '[ORDER ' + orderNum + '] ' + c.name + ' — ' + amt2 + ' via ' + method + ' — ' + c.cName,
+        _subject: '[PAID ' + orderNum + '] ' + c.name + ' — ' + amt2 + ' — ' + c.cName,
         _replyto: c.cEmail,
         _cc: c.cEmail,
         _captcha: 'false',
@@ -1652,28 +1696,15 @@ function changeQty(name, delta) {
       })
     }).catch(function(){});
 
-    // On-screen confirmation — customer screenshots this
-    var payNote = {
-      'PayPal':   'Your PayPal payment is confirmed.'
-    };
     document.getElementById('checkout-inner').innerHTML =
-      '<div style="text-align:center; padding:2rem 0;">' +
-      '<div style="font-size:2.5rem; margin-bottom:0.75rem; color:var(--yellow);">&#10003;</div>' +
-      '<h2 style="margin:0 0 0.4rem; font-size:1.2rem; letter-spacing:-0.02em;">Order Received</h2>' +
-      '<p style="font-family:monospace; font-size:0.8rem; color:var(--yellow); margin:0 0 1rem; letter-spacing:0.1em; font-weight:900;">' + orderNum + '</p>' +
-      '<p style="font-family:Arial,sans-serif; color:#aaa; line-height:1.75; margin:0 0 0.85rem; font-size:0.85rem;">' + (payNote[method]||'') + '</p>' +
-      '<p style="font-family:Arial,sans-serif; color:#555; font-size:0.75rem; margin:0 0 0.35rem;">Screenshot your order number for your records.</p>' +
-      '<p style="font-family:Arial,sans-serif; color:#444; font-size:0.75rem; margin:0 0 1.75rem;">KG will follow up at <strong style="color:#666;">' + c.cEmail + '</strong> within 1–2 business days.</p>' +
-      '<button class="co-btn-go" onclick="closeCheckout()" style="width:100%;">Done</button>' +
+      '<div style="text-align:center; padding:3rem 1rem; max-width:480px; margin:0 auto;">' +
+      '<div style="font-size:3rem; margin-bottom:0.75rem; color:var(--yellow);">&#10003;</div>' +
+      '<h2 style="margin:0 0 0.4rem; font-size:1.4rem;">Payment Received</h2>' +
+      '<p style="font-family:monospace; font-size:0.85rem; color:var(--yellow); margin:0 0 1rem; letter-spacing:0.1em; font-weight:900;">' + orderNum + '</p>' +
+      '<p style="font-family:Arial,sans-serif; color:#aaa; line-height:1.75; margin:0 0 1rem; font-size:0.88rem;">Thank you, ' + _esc(c.cName) + '. Your payment is confirmed and your order is in.</p>' +
+      '<p style="font-family:Arial,sans-serif; color:#555; font-size:0.78rem; margin:0 0 1.75rem;">A confirmation was sent to <strong style="color:#888;">' + _esc(c.cEmail) + '</strong>. KG fulfills within 1&ndash;2 business days.</p>' +
+      '<button class="co-btn-go" onclick="closeCheckout()" style="width:100%; max-width:280px;">Done</button>' +
       '</div>';
-  }
-
-  function _coOpenPayPal() {
-    window.open(window._co_pp_url, '_blank');
-    var openBtn = document.getElementById('co-pp-open');
-    if (openBtn) { openBtn.textContent = 'Return to PayPal →'; }
-    var doneBtn = document.getElementById('co-pp-done');
-    if (doneBtn) { doneBtn.style.display = 'block'; }
   }
   function _cfSubmit() {
     var name  = document.getElementById('cf-name');
