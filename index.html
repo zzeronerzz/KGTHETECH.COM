@@ -234,8 +234,7 @@
 
 <style>
 /* ── CHECKOUT MODAL ── */
-#checkout-modal { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.93); align-items:center; justify-content:center; padding:1rem; }
-#checkout-inner { background:#0a0a0a; border:2px solid var(--yellow); max-width:480px; width:100%; padding:2.5rem; position:relative; max-height:90vh; overflow-y:auto; }
+#checkout-inner { background:#0a0a0a; border:2px solid var(--yellow); max-width:480px; width:100%; padding:2.5rem; position:relative; margin:0 auto; border-radius:10px; }
 .co-step { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:#444; margin:0 0 1.75rem; font-family:Arial,sans-serif; }
 .co-section { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:#555; margin:0 0 0.35rem; font-family:Arial,sans-serif; }
 .co-title { font-size:1.35rem; font-weight:900; margin:0 0 0.2rem; }
@@ -538,7 +537,7 @@ nav ul li a { font-size: 0.73rem !important; white-space: nowrap; }
   <div class="bottom-cta">
     <div>
       <h3>Handbuilt.<br>No Middleman.</h3>
-      <p class="cta-sub">PayPal · Cash App · kg@kgthetech.com</p>
+      <p class="cta-sub">PayPal · Card · kg@kgthetech.com</p>
     </div>
     <a onclick="showPage('contact',this)" class="cta-action">GET IN TOUCH</a>
   </div>
@@ -554,7 +553,7 @@ nav ul li a { font-size: 0.73rem !important; white-space: nowrap; }
       <div class="store-hdr" style="margin-bottom:3rem;">
         <h1>CYBERSECURITY HARDWARE CATALOG</h1>
         <p style="margin:0.5rem 0 0.25rem; line-height:1.8;">Handbuilt. Tested. Shipped.</p>
-        <p style="margin:0; opacity:0.55; font-size:0.85rem;">Allow 3&ndash;6 weeks &nbsp;&middot;&nbsp; Buyer pays shipping &nbsp;&middot;&nbsp; PayPal &nbsp;&middot;&nbsp; Cash App</p>
+        <p style="margin:0; opacity:0.55; font-size:0.85rem;">Allow 3&ndash;6 weeks &nbsp;&middot;&nbsp; Buyer pays shipping &nbsp;&middot;&nbsp; PayPal &nbsp;&middot;&nbsp; Card</p>
       </div>
 
       <!-- PRODUCT 1 -->
@@ -682,12 +681,12 @@ nav ul li a { font-size: 0.73rem !important; white-space: nowrap; }
     <p style="margin:0 0 2.5rem; font-size:0.82rem; opacity:0.5;">Ships US + Canada &nbsp;&middot;&nbsp; Free shipping over $50 &nbsp;&middot;&nbsp; 7-day returns</p>
     <div style="text-align:center; padding:1.5rem; border:1px solid rgba(128,128,128,0.2); border-radius:10px; margin-bottom:2.5rem;"><p style="font-size:1.1rem; font-weight:700; margin:0 0 0.35rem;">COMING SOON</p><p style="margin:0; opacity:0.6; font-size:0.88rem;">Merch is in production. Subscribe to get notified when it drops.</p></div>
     <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1.5rem;">
-      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/cantenna-tee.png" alt="Cantenna Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">Cantenna Tee</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">2.4 GHz, 14 dBi gain, blueprint print.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$29</p><a href="mailto:kg@kgthetech.com?subject=Order: Cantenna Tee ($29)" style="display:block; padding:0.65rem; font-weight:700; text-decoration:none; text-align:center; color:inherit; border:1px solid currentColor; border-radius:6px; font-size:0.82rem;">Order &rarr;</a></div></div>
-      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/hob-tee.png" alt="Hacking on a Budget Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">Hacking on a Budget Tee</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">The brand slogan. Bold front print.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$29</p><a href="mailto:kg@kgthetech.com?subject=Order: Hacking on a Budget Tee ($29)" style="display:block; padding:0.65rem; font-weight:700; text-decoration:none; text-align:center; color:inherit; border:1px solid currentColor; border-radius:6px; font-size:0.82rem;">Order &rarr;</a></div></div>
-      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/esp32-pinout-tee.png" alt="ESP32 Pinout Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">ESP32 Pinout Tee</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">Full pinout diagram on the back.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$29</p><a href="mailto:kg@kgthetech.com?subject=Order: ESP32 Pinout Tee ($29)" style="display:block; padding:0.65rem; font-weight:700; text-decoration:none; text-align:center; color:inherit; border:1px solid currentColor; border-radius:6px; font-size:0.82rem;">Order &rarr;</a></div></div>
-      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/hood-tee.png" alt="KGTHETECH Hoodie" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">KGTHETECH Hoodie</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">Embroidered logo. Premium heavyweight fleece.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$55</p><a href="mailto:kg@kgthetech.com?subject=Order: KGTHETECH Hoodie ($55)" style="display:block; padding:0.65rem; font-weight:700; text-decoration:none; text-align:center; color:inherit; border:1px solid currentColor; border-radius:6px; font-size:0.82rem;">Order &rarr;</a></div></div>
-            <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/lab-tee.png" alt="Lab Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">Lab Sticker Pack</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">5 die-cut stickers. Cantenna, ESP32, wardriver logos.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$8</p><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=gilliamtradesenterprises%40gmail.com&item_name=Lab+Sticker+Pack&amount=8.00&currency_code=USD&no_shipping=0" target="_blank" style="display:block; padding:0.65rem; font-weight:700; text-decoration:none; text-align:center; color:inherit; border:1px solid currentColor; border-radius:6px; font-size:0.82rem;">Order &rarr;</a></div></div>
-      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/logo-cap.png" alt="KGTHETECH Cap" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">KGTHETECH 5-Panel Cap</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">Embroidered logo. Structured fit. Black.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$35</p><a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=gilliamtradesenterprises%40gmail.com&item_name=KGTHETECH+5-Panel+Cap&amount=35.00&currency_code=USD&no_shipping=0" target="_blank" style="display:block; padding:0.65rem; font-weight:700; text-decoration:none; text-align:center; color:inherit; border:1px solid currentColor; border-radius:6px; font-size:0.82rem;">Order &rarr;</a></div></div>
+      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/cantenna-tee.png" alt="Cantenna Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">Cantenna Tee</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">2.4 GHz, 14 dBi gain, blueprint print.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$29</p><span style="display:block; padding:0.65rem; font-weight:700; text-align:center; color:var(--yellow); border:1px dashed var(--yellow); border-radius:6px; font-size:0.82rem; letter-spacing:0.05em;">COMING SOON</span></div></div>
+      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/hob-tee.png" alt="Hacking on a Budget Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">Hacking on a Budget Tee</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">The brand slogan. Bold front print.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$29</p><span style="display:block; padding:0.65rem; font-weight:700; text-align:center; color:var(--yellow); border:1px dashed var(--yellow); border-radius:6px; font-size:0.82rem; letter-spacing:0.05em;">COMING SOON</span></div></div>
+      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/esp32-pinout-tee.png" alt="ESP32 Pinout Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">ESP32 Pinout Tee</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">Full pinout diagram on the back.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$29</p><span style="display:block; padding:0.65rem; font-weight:700; text-align:center; color:var(--yellow); border:1px dashed var(--yellow); border-radius:6px; font-size:0.82rem; letter-spacing:0.05em;">COMING SOON</span></div></div>
+      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/hood-tee.png" alt="KGTHETECH Hoodie" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">KGTHETECH Hoodie</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">Embroidered logo. Premium heavyweight fleece.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$55</p><span style="display:block; padding:0.65rem; font-weight:700; text-align:center; color:var(--yellow); border:1px dashed var(--yellow); border-radius:6px; font-size:0.82rem; letter-spacing:0.05em;">COMING SOON</span></div></div>
+            <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/lab-tee.png" alt="Lab Tee" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">Lab Sticker Pack</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">5 die-cut stickers. Cantenna, ESP32, wardriver logos.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$8</p><span style="display:block; padding:0.65rem; font-weight:700; text-align:center; color:var(--yellow); border:1px dashed var(--yellow); border-radius:6px; font-size:0.82rem; letter-spacing:0.05em;">COMING SOON</span></div></div>
+      <div class="merch-card" style="border:1px solid rgba(128,128,128,0.25); border-radius:10px; overflow:hidden;"><div style="height:180px; overflow:hidden; border-bottom:1px solid var(--yellow);"><img src="images/merch/logo-cap.png" alt="KGTHETECH Cap" style="width:100%; height:180px; object-fit:cover; display:block;"></div><div style="padding:1.25rem;"><h3 style="margin:0 0 0.35rem; font-size:1rem;">KGTHETECH 5-Panel Cap</h3><p style="margin:0 0 0.25rem; opacity:0.6; font-size:0.82rem;">Embroidered logo. Structured fit. Black.</p><p style="margin:0.75rem 0 1rem; font-size:1.2rem; font-weight:800;">$35</p><span style="display:block; padding:0.65rem; font-weight:700; text-align:center; color:var(--yellow); border:1px dashed var(--yellow); border-radius:6px; font-size:0.82rem; letter-spacing:0.05em;">COMING SOON</span></div></div>
     </div>
   </div>
 
@@ -1209,26 +1208,10 @@ nav ul li a { font-size: 0.73rem !important; white-space: nowrap; }
 
   <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.25rem; margin-bottom:3.5rem; text-align:left; max-width:780px; margin-left:auto; margin-right:auto;">
     <div style="border:1px solid rgba(128,128,128,0.25); padding:2rem; text-align:center;">
-      <div style="font-size:2rem; margin-bottom:0.5rem; color:var(--yellow);">$</div>
-      <h2 style="margin:0 0 0.5rem; font-size:1.1rem; font-weight:900; text-transform:uppercase; letter-spacing:0.05em;">Zelle</h2>
-      <p style="margin:0 0 1.5rem; opacity:0.55; font-size:0.82rem; line-height:1.7; font-family:Arial,sans-serif;">Open your bank app. Send any amount directly. 100% goes to KG.</p>
-      <button onclick="showZelleDonate()" style="display:block; width:100%; padding:0.85rem 1rem; font-weight:700; cursor:pointer; color:inherit; background:transparent; border:2px solid rgba(255,230,0,0.35); font-size:0.82rem; font-family:inherit; text-transform:uppercase; letter-spacing:0.08em;">Donate via Zelle</button>
-      <div id="zelle-donate-info" style="display:none; margin-top:1rem; padding:1rem; background:#111; border:1px solid rgba(255,230,0,0.15); font-family:Arial,sans-serif; text-align:left;">
-        <p style="margin:0 0 0.25rem; font-size:0.62rem; letter-spacing:0.15em; text-transform:uppercase; color:#555;">SEND TO</p>
-        <p style="margin:0; font-size:1.1rem; font-weight:900; color:var(--yellow);">917-518-4458</p>
-      </div>
-    </div>
-    <div style="border:1px solid rgba(128,128,128,0.25); padding:2rem; text-align:center;">
-      <div style="font-size:2rem; margin-bottom:0.5rem; color:var(--yellow);">&#9733;</div>
-      <h2 style="margin:0 0 0.5rem; font-size:1.1rem; font-weight:900; text-transform:uppercase; letter-spacing:0.05em;">Cash App</h2>
-      <p style="margin:0 0 1.5rem; opacity:0.55; font-size:0.82rem; line-height:1.7; font-family:Arial,sans-serif;">100% direct. Instant. Open Cash App and send any amount.</p>
-      <a href="https://cash.app/$GilliamTELLC" target="_blank" style="display:block; padding:0.85rem 1rem; font-weight:700; text-decoration:none; color:inherit; border:2px solid rgba(255,230,0,0.35); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em;">Donate via Cash App</a>
-    </div>
-    <div style="border:1px solid rgba(128,128,128,0.25); padding:2rem; text-align:center;">
       <div style="font-size:2rem; margin-bottom:0.5rem; color:var(--yellow);">&#9654;</div>
       <h2 style="margin:0 0 0.5rem; font-size:1.1rem; font-weight:900; text-transform:uppercase; letter-spacing:0.05em;">PayPal</h2>
       <p style="margin:0 0 1.5rem; opacity:0.55; font-size:0.82rem; line-height:1.7; font-family:Arial,sans-serif;">Send any amount via PayPal. Friends &amp; Family to skip fees.</p>
-      <a href="https://www.paypal.com/paypalme/gilliamTELLC" target="_blank" style="display:block; padding:0.85rem 1rem; font-weight:700; text-decoration:none; color:inherit; border:2px solid rgba(255,230,0,0.35); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em;">Donate via PayPal</a>
+      <a href="https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=kgthetech%40gmail.com&item_name=KGTHETECH+Donation&currency_code=USD" target="_blank" style="display:block; padding:0.85rem 1rem; font-weight:700; text-decoration:none; color:inherit; border:2px solid rgba(255,230,0,0.35); font-size:0.82rem; text-transform:uppercase; letter-spacing:0.08em;">Donate via PayPal</a>
     </div>
   </div>
 
@@ -1354,7 +1337,7 @@ nav ul li a { font-size: 0.73rem !important; white-space: nowrap; }
       <span style="font-size:1.5rem; font-weight:800;">$<span id="cart-total-amount">0.00</span></span>
     </div>
     <button onclick="checkoutCart()" style="display:block; width:100%; padding:1rem 1.5rem; font-weight:900; cursor:pointer; text-align:center; background:var(--yellow); color:var(--black); border:none; font-size:0.88rem; text-transform:uppercase; letter-spacing:0.12em; font-family:inherit; margin-bottom:0.65rem;">Proceed to Checkout &rarr;</button>
-    <p style="text-align:center; font-size:0.75rem; opacity:0.45; margin:0;">PayPal &middot; Zelle &middot; Cash App &mdash; your choice at checkout.</p>
+    <p style="text-align:center; font-size:0.75rem; opacity:0.45; margin:0;">PayPal &middot; Card &middot; Bitcoin &mdash; secure checkout.</p>
   </div>
 </div>
 </div>
@@ -1373,9 +1356,11 @@ nav ul li a { font-size: 0.73rem !important; white-space: nowrap; }
   </div>
 </div>
 
-<!-- CHECKOUT MODAL -->
-<div id="checkout-modal" onclick="if(event.target===this)closeCheckout()">
-  <div id="checkout-inner"></div>
+<!-- CHECKOUT PAGE -->
+<div id="page-checkout" class="page">
+  <div style="max-width:640px; margin:0 auto; padding:3rem 2rem;">
+    <div id="checkout-inner"></div>
+  </div>
 </div>
 
 <footer style="margin-top:4rem; padding:2rem 2rem 3.5rem; border-top:1px solid rgba(128,128,128,0.15); text-align:center; font-size:0.78rem; opacity:0.5;">
@@ -1395,8 +1380,9 @@ function showPage(name, el) {
 // Restore page from hash (on load OR browser back/forward)
 function _showFromHash() {
   var h = (window.location.hash || '').replace('#', '') || 'home';
-  var valid = ['home','store','portfolio','videos','guides','subscribe','gallery','about','donate','contact','cart'];
+  var valid = ['home','store','portfolio','videos','guides','subscribe','gallery','about','donate','contact','cart','checkout'];
   var name = valid.indexOf(h) !== -1 ? h : 'home';
+  if (name === 'checkout' && (typeof _co === 'undefined' || !_co.name)) name = 'cart';
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
   var pg = document.getElementById('page-' + name);
   if (pg) pg.classList.add('active');
@@ -1463,7 +1449,7 @@ function renderCart() {
   if (ta) ta.style.display = 'block';
   var pplink = document.getElementById('cart-paypal-link');
   if (pplink) {
-    var params = 'cmd=_cart&upload=1&business=gilliamtradesenterprises%40gmail.com&currency_code=USD&no_shipping=0';
+    var params = 'cmd=_cart&upload=1&business=kgthetech%40gmail.com&currency_code=USD&no_shipping=0';
     var i = 1;
     Object.keys(cart).forEach(function(n) {
       params += '&item_name_' + i + '=' + encodeURIComponent(n);
@@ -1487,13 +1473,13 @@ function changeQty(name, delta) {
   function showPayment(name, amount, label) {
     _co = { name:name, amount:parseFloat(amount), label:label||'', isSub:(label||'').indexOf('/mo')!==-1, step:1, method:'', cName:'', cEmail:'', cPhone:'', cAddr:'', cCity:'' };
     _renderCo();
-    document.getElementById('checkout-modal').style.display = 'flex';
+    showPage('checkout');
   }
   function checkoutCart() {
     var amt = parseFloat(document.getElementById('cart-total-amount').textContent)||0;
     showPayment('Cart Order', amt, 'Hardware / Physical');
   }
-  function closeCheckout() { document.getElementById('checkout-modal').style.display = 'none'; }
+  function closeCheckout() { showPage('cart'); }
 
   function _renderCo() {
     var c = _co, inner = document.getElementById('checkout-inner');
@@ -1527,14 +1513,14 @@ function changeQty(name, delta) {
       inner.innerHTML =
         '<p class="co-step">STEP 3 OF 3 &nbsp;&mdash;&nbsp; SELECT PAYMENT</p>' +
         '<p class="co-note" style="margin-bottom:1.25rem;">Choose how you want to pay. Payment details come next.</p>' +
-        '<button class="co-opt" onclick="_coMethod(\'paypal\')"><span class="co-badge">PP</span><span class="co-opt-name">PayPal</span></button>' +
-        '<button class="co-opt" onclick="_coMethod(\'zelle\')"><span class="co-badge">Z</span><span class="co-opt-name">Zelle</span></button>' +
-        '<button class="co-opt" onclick="_coMethod(\'cashapp\')"><span class="co-badge">CA</span><span class="co-opt-name">Cash App</span></button>' +
+        '<button class="co-opt" onclick="_coMethod(\'paypal\')"><span class="co-badge">PP</span><span class="co-opt-name">PayPal / Card</span></button>' +
+        '<button class="co-opt" onclick="_coMethod(\'stripe\')"><span class="co-badge">&#36;</span><span class="co-opt-name">Credit / Debit Card <span style="opacity:0.5; font-weight:400;">(Stripe)</span></span></button>' +
+        '<button class="co-opt" onclick="_coMethod(\'btc\')"><span class="co-badge">&#8383;</span><span class="co-opt-name">Bitcoin <span style="opacity:0.5; font-weight:400;">(BTC)</span></span></button>' +
         '<div class="co-btns" style="margin-top:1rem;"><button class="co-btn-back" onclick="_coBack()">&larr; Back</button></div>';
 
     } else if (c.step === 4) {
       var amt2 = '$' + (c.amount % 1 === 0 ? parseInt(c.amount) : c.amount.toFixed(2));
-      var ppUrl = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=gilliamtradesenterprises%40gmail.com&item_name=' + encodeURIComponent(c.name) + '&amount=' + c.amount.toFixed(2) + '&currency_code=USD&no_shipping=0&return=https://kgthetech.com/%23store&cancel_return=https://kgthetech.com/%23store';
+      var ppUrl = 'https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=kgthetech%40gmail.com&item_name=' + encodeURIComponent(c.name) + '&amount=' + c.amount.toFixed(2) + '&currency_code=USD&no_shipping=0&return=https://kgthetech.com/%23store&cancel_return=https://kgthetech.com/%23store';
       window._co_pp_url = ppUrl;
       var body = '';
       if (c.method === 'paypal') {
@@ -1545,19 +1531,18 @@ function changeQty(name, delta) {
           '<button class="co-btn-pay" id="co-pp-open" onclick="_coOpenPayPal()">Go to PayPal &rarr;</button>' +
           '<button class="co-btn-go" id="co-pp-done" onclick="_coConfirm(\'PayPal\')" style="display:none; margin-top:0.75rem; background:var(--yellow); color:#000; border:none; border-radius:6px; width:100%; padding:0.85rem; font-weight:900; cursor:pointer; font-size:0.88rem; letter-spacing:0.04em;">I\'ve Completed My Payment &#10003;</button>' +
           '<button class="co-change" onclick="_coBack()">&larr; Change payment method</button>';
-      } else if (c.method === 'zelle') {
+      } else if (c.method === 'stripe') {
         body =
-          '<p class="co-step">PAY WITH ZELLE</p>' +
+          '<p class="co-step">PAY WITH CARD &mdash; STRIPE</p>' +
           '<p class="co-price">' + amt2 + '</p>' +
-          '<div class="co-instr"><p style="margin:0 0 0.25rem; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:#555;">OPEN YOUR BANK APP &rarr; ZELLE &rarr; SEND TO:</p><span class="co-contact-big">917-518-4458</span><p style="margin:0.5rem 0 0; font-size:0.75rem; color:#555;">Add note: ' + c.name + ' &middot; ' + amt2 + '</p></div>' +
-          '<button class="co-btn-pay" style="margin-top:1.25rem;" onclick="_coConfirm(\'Zelle\')">I\'ve Sent via Zelle &checkmark;</button>' +
+          '<div class="co-instr"><p style="margin:0; font-size:0.85rem; color:#aaa; line-height:1.7;">Direct card checkout is being activated. For right now, choose <strong>PayPal</strong> &mdash; it accepts every major credit &amp; debit card, no PayPal account needed.</p></div>' +
+          '<button class="co-btn-pay" style="margin-top:1.25rem;" onclick="_coMethod(\'paypal\')">Pay by Card via PayPal &rarr;</button>' +
           '<button class="co-change" onclick="_coBack()">&larr; Change payment method</button>';
-      } else if (c.method === 'cashapp') {
+      } else if (c.method === 'btc') {
         body =
-          '<p class="co-step">PAY WITH CASH APP</p>' +
+          '<p class="co-step">PAY WITH BITCOIN</p>' +
           '<p class="co-price">' + amt2 + '</p>' +
-          '<div class="co-instr"><p style="margin:0 0 0.25rem; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:#555;">OPEN CASH APP &rarr; SEND TO:</p><span class="co-contact-big">$GilliamTELLC</span><p style="margin:0.5rem 0 0; font-size:0.75rem; color:#555;">Note: ' + c.name + ' &middot; ' + amt2 + '</p></div>' +
-          '<button class="co-btn-pay" style="margin-top:1.25rem;" onclick="_coConfirm(\'Cash App\')">I\'ve Sent via Cash App &checkmark;</button>' +
+          '<div class="co-instr"><p style="margin:0 0 0.35rem; font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:#555;">BTC Wallet &mdash; Coming Soon</p><span class="co-contact-big" style="font-size:1rem;">Bitcoin checkout is being set up.</span><p style="margin:0.6rem 0 0; font-size:0.78rem; color:#777; line-height:1.6;">Crypto payments are almost ready. For now, use PayPal or Card above.</p></div>' +
           '<button class="co-change" onclick="_coBack()">&larr; Change payment method</button>';
       }
       inner.innerHTML = body;
@@ -1602,9 +1587,7 @@ function changeQty(name, delta) {
     var orderNum = 'KGTT-' + ('000000' + _seq).slice(-6);
 
     var payDetail = {
-      'PayPal':   'PayPal  (gilliamtradesenterprises@gmail.com)',
-      'Zelle':    'Zelle  (917-518-4458)',
-      'Cash App': 'Cash App  ($GilliamTELLC)'
+      'PayPal':   'PayPal  (kgthetech@gmail.com)'
     };
 
     function col(label, value) {
@@ -1667,9 +1650,7 @@ function changeQty(name, delta) {
 
     // On-screen confirmation — customer screenshots this
     var payNote = {
-      'PayPal':   'Your PayPal payment is confirmed.',
-      'Zelle':    'Send ' + amt2 + ' to <strong>917-518-4458</strong> via Zelle if you haven\'t yet.<br><span style="font-size:0.75rem; color:#555;">Note: ' + c.name + ' &middot; ' + orderNum + '</span>',
-      'Cash App': 'Send ' + amt2 + ' to <strong>$GilliamTELLC</strong> on Cash App if you haven\'t yet.<br><span style="font-size:0.75rem; color:#555;">Note: ' + c.name + ' &middot; ' + orderNum + '</span>'
+      'PayPal':   'Your PayPal payment is confirmed.'
     };
     document.getElementById('checkout-inner').innerHTML =
       '<div style="text-align:center; padding:2rem 0;">' +
@@ -1735,10 +1716,6 @@ function changeQty(name, delta) {
     }).finally(function() {
       btn.textContent = 'Send Message →'; btn.disabled = false;
     });
-  }
-  function showZelleDonate() {
-    var el = document.getElementById('zelle-donate-info');
-    if (el) el.style.display = el.style.display === 'none' ? 'block' : 'none';
   }
   function toggleNav() {
     var nl = document.getElementById('nav-links');
