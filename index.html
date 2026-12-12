@@ -234,7 +234,9 @@
 
 <style>
 /* ── CHECKOUT MODAL ── */
-#checkout-inner { background:#0a0a0a; border:2px solid var(--yellow); max-width:480px; width:100%; padding:2.5rem; position:relative; margin:0 auto; border-radius:10px; }
+#checkout-inner { width:100%; }
+#page-checkout h1.co-pagetitle { font-size:1.9rem; font-weight:900; letter-spacing:-0.02em; margin:0 0 0.4rem; }
+#page-checkout .co-pagesub { opacity:0.5; font-size:0.88rem; margin:0 0 2.5rem; }
 .co-step { font-size:0.6rem; letter-spacing:0.25em; text-transform:uppercase; color:#444; margin:0 0 1.75rem; font-family:Arial,sans-serif; }
 .co-section { font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:#555; margin:0 0 0.35rem; font-family:Arial,sans-serif; }
 .co-title { font-size:1.35rem; font-weight:900; margin:0 0 0.2rem; }
@@ -1359,6 +1361,8 @@ nav ul li a { font-size: 0.73rem !important; white-space: nowrap; }
 <!-- CHECKOUT PAGE -->
 <div id="page-checkout" class="page">
   <div style="max-width:640px; margin:0 auto; padding:3rem 2rem;">
+    <h1 class="co-pagetitle">Checkout</h1>
+    <p class="co-pagesub">Secure checkout &middot; PayPal, Card &amp; Bitcoin.</p>
     <div id="checkout-inner"></div>
   </div>
 </div>
